@@ -195,7 +195,7 @@ const STYLES = `
   width:100%;
   text-align:left;
   border-top:1px solid var(--line);
-  transition:background .3s,padding .3s;
+  transition:background .3s,padding .3s,border-color .3s,transform .2s;
 }
 
 .pf-row:hover {
@@ -206,6 +206,7 @@ const STYLES = `
 
 .pf-row:hover .pf-title { color:var(--vt); }
 .pf-title { transition:color .25s; }
+.pf-skill-item { transition:background .2s,border-color .2s,transform .2s; }
 
 .pf-in {
   width:100%;
@@ -238,6 +239,11 @@ const STYLES = `
   50% { opacity:.35; }
 }
 
+@keyframes pfglow {
+  from { opacity:.4; }
+  to { opacity:.8; }
+}
+
 @keyframes pfrise {
   from { opacity:0; transform:translateY(20px); }
   to { opacity:1; transform:none; }
@@ -253,12 +259,77 @@ const STYLES = `
     min-height:82vh;
     padding-inline:1.25rem;
   }
+
+  .pf-hero::before {
+    background:radial-gradient(300px circle at 88% 20%,var(--glow),transparent 72%);
+    animation:pfglow 6s ease-in-out infinite alternate;
+  }
+
+  .pf-project-list { border:0; }
+
+  .pf-row {
+    margin-block:.75rem;
+    padding:1rem;
+    border:1px solid var(--line);
+    border-radius:1rem;
+    background:linear-gradient(135deg,var(--panel),transparent);
+  }
+
+  .pf-skill-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.5rem;
+  }
+
+  .pf-skill-item {
+    display:flex;
+    align-items:center;
+    min-height:42px;
+    padding:.65rem;
+    border:1px solid var(--line);
+    border-radius:.75rem;
+    background:var(--panel);
+  }
+
+  .pf-pill { min-height:40px; }
+}
+
+@media (hover:none) and (pointer:coarse) {
+  .pf :is(button,a) {
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+
+  .pf button:active,.pf a:active {
+    transform:scale(.97);
+    transition-duration:.1s;
+  }
+
+  .pf-btn:active {
+    box-shadow:0 0 34px 0 var(--glow);
+  }
+
+  .pf-ghost:active,.pf-pill:active {
+    border-color:var(--v);
+    background:var(--panel);
+    color:var(--vt);
+  }
+
+  .pf button.pf-row:active {
+    transform:scale(.99);
+    border-color:var(--v);
+    background:var(--panel);
+  }
+
+  .pf-row:active .pf-title { color:var(--vt); }
+  .pf-skill-item:active { border-color:var(--v); }
 }
 
 @media (prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto; }
-  .pf-rise,.pf-dot { animation:none; }
+  .pf-rise,.pf-dot,.pf-hero::before { animation:none; }
   .pf * { transition:none!important; }
+  .pf button:active,.pf a:active { transform:none; }
 }
 `;
 
@@ -431,7 +502,10 @@ export default function Home() {
             </button>
           </div>
 
-          <nav className="hidden items-center gap-1 text-xs font-medium md:flex">
+          <nav
+            aria-label="Navigation principale"
+            className="hidden items-center gap-1 text-xs font-medium md:flex"
+          >
             {NAV.map((n) => (
               <button
                 key={n.id}
@@ -467,6 +541,28 @@ export default function Home() {
           </button>
         </div>
 
+        <nav
+          aria-label="Navigation principale"
+          className="flex items-center justify-between gap-1 border-t px-3 py-1 md:hidden"
+          style={{ borderColor: "var(--line)" }}
+        >
+          {NAV.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              onClick={() => goTo(n.id)}
+              className={`cursor-pointer rounded-full px-2 py-1.5 text-[10px] font-medium transition ${
+                active === n.id ? "pf-vt font-semibold" : "pf-mute"
+              }`}
+              style={
+                active === n.id ? { background: "var(--panel)" } : undefined
+              }
+            >
+              {n.label}
+            </button>
+          ))}
+        </nav>
+
         <div
           className="absolute bottom-0 left-0 h-[2px]"
           style={{
@@ -483,7 +579,7 @@ export default function Home() {
         <section
           id="hero"
           onMouseMove={onHeroMove}
-          className="pf-hero flex min-h-screen flex-col justify-center pt-20 pb-14"
+          className="pf-hero flex min-h-screen flex-col justify-center pt-28 pb-14 md:pt-20"
         >
           <p
             className="pf-rise pf-vt flex items-center gap-2 text-[11px] sm:text-xs font-semibold"
@@ -572,7 +668,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-8 border-b pf-line">
+          <div className="pf-project-list mt-8 border-b pf-line">
             {filtered.length === 0 ? (
               <div className="py-12 text-center">
                 <p className="font-semibold text-xs">
@@ -656,11 +752,11 @@ export default function Home() {
                   {g.domain}
                 </h3>
 
-                <ul className="mt-3">
+                <ul className="pf-skill-grid mt-3">
                   {g.items.map((s) => (
                     <li
                       key={s}
-                      className="pf-line border-t py-2.5 text-xs font-medium"
+                      className="pf-skill-item pf-line border-t py-2.5 text-xs font-medium"
                     >
                       {s}
                     </li>
