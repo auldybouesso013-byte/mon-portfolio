@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -9,7 +8,7 @@ type Theme = "dark" | "light";
 interface Project {
   id: string;
   title: string;
-  category: "Web & Mobile" | "Systèmes & Réseau";
+  category: "Web & Mobile";
   tag: string;
   stack: string[];
   summary: string;
@@ -23,7 +22,8 @@ const PROJECTS: Project[] = [
     category: "Web & Mobile",
     tag: "Gestion Transport",
     stack: ["React Native", "TypeScript", "SQLite", "MySQL"],
-    summary: "Application multiplateforme pour propriétaires de flottes de transport urbain : suivi des versements journaliers, dépenses, reliquats et calcul automatisé des salaires chauffeurs.",
+    summary:
+      "Application multiplateforme pour propriétaires de flottes de transport urbain : suivi des versements journaliers, dépenses, reliquats et calcul automatisé des salaires chauffeurs.",
     impact: "Zéro calcul manuel et meilleure traçabilité quotidienne.",
   },
   {
@@ -32,26 +32,9 @@ const PROJECTS: Project[] = [
     category: "Web & Mobile",
     tag: "Mobilité Temps Réel",
     stack: ["React Native", "PHP", "SQL Server", "Supabase"],
-    summary: "Plateforme de réservation et de géolocalisation en temps réel pour motos-taxis et tricycles, avec compilation d'un APK Android autonome.",
+    summary:
+      "Plateforme de réservation et de géolocalisation en temps réel pour motos-taxis et tricycles, avec compilation d'un APK Android autonome.",
     impact: "Mise en relation rapide et suivi actif sur mobile.",
-  },
-  {
-    id: "deploiement-offline",
-    title: "Déploiement Windows Offline",
-    category: "Systèmes & Réseau",
-    tag: "Automatisation Système",
-    stack: ["Python", "PyQt", "Windows PE", "DISM"],
-    summary: "Utilitaire portable sur clé USB détectant automatiquement la configuration matérielle pour déployer Windows hors ligne.",
-    impact: "Gain de temps sur les installations et maintenances PC.",
-  },
-  {
-    id: "mokilievent",
-    title: "MokiliEvent",
-    category: "Web & Mobile",
-    tag: "Événementiel & UI",
-    stack: ["Next.js", "TypeScript", "API REST", "Design"],
-    summary: "Plateforme de billetterie d'événements en ligne accompagnée d'une identité visuelle forte et d'interfaces fluides.",
-    impact: "Parcours d'achat clair et identité marquante.",
   },
 ];
 
@@ -70,14 +53,14 @@ const SKILLS = [
   },
 ];
 
-const CATEGORIES = ["Tous", "Web & Mobile", "Systèmes & Réseau"] as const;
-
 const NAV = [
   { id: "hero", label: "Accueil" },
   { id: "projets", label: "Projets" },
   { id: "competences", label: "Compétences" },
   { id: "contact", label: "Contact" },
 ];
+
+const EMAIL = "ermeilauldyb@gmail.com";
 
 const STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap');
@@ -176,20 +159,6 @@ const STYLES = `
   color:var(--vt);
 }
 
-.pf-pill {
-  border:1px solid var(--line);
-  transition:all .2s;
-}
-
-.pf-pill:hover { border-color:var(--v); }
-
-.pf-pill[data-on=true] {
-  background:var(--v);
-  border-color:var(--v);
-  color:#fff;
-  box-shadow:0 0 18px -6px var(--glow);
-}
-
 .pf-row {
   display:block;
   width:100%;
@@ -256,6 +225,8 @@ const STYLES = `
 
 @media (max-width:640px) {
   .pf-hero {
+    width:100%;
+    margin-inline:0;
     min-height:82vh;
     padding-inline:1.25rem;
   }
@@ -290,8 +261,6 @@ const STYLES = `
     border-radius:.75rem;
     background:var(--panel);
   }
-
-  .pf-pill { min-height:40px; }
 }
 
 @media (hover:none) and (pointer:coarse) {
@@ -309,7 +278,7 @@ const STYLES = `
     box-shadow:0 0 34px 0 var(--glow);
   }
 
-  .pf-ghost:active,.pf-pill:active {
+  .pf-ghost:active {
     border-color:var(--v);
     background:var(--panel);
     color:var(--vt);
@@ -334,18 +303,33 @@ const STYLES = `
 `;
 
 const SunIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-    aria-hidden="true">
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
     <circle cx="12" cy="12" r="4" />
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l-1.4 1.4M17.7 6.3l1.4-1.4" />
   </svg>
 );
 
 const MoonIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-    strokeLinejoin="round" aria-hidden="true">
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
   </svg>
 );
@@ -356,10 +340,9 @@ export default function Home() {
   const [showTop, setShowTop] = useState(false);
   const [active, setActive] = useState("hero");
 
-  const [category, setCategory] =
-    useState<(typeof CATEGORIES)[number]>("Tous");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -368,6 +351,7 @@ export default function Home() {
   });
 
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     try {
@@ -432,17 +416,14 @@ export default function Home() {
     const q = query.trim().toLowerCase();
 
     return PROJECTS.filter((p) => {
-      const okCat = category === "Tous" || p.category === category;
-
-      const okQuery =
+      return (
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.summary.toLowerCase().includes(q) ||
-        p.stack.some((t) => t.toLowerCase().includes(q));
-
-      return okCat && okQuery;
+        p.stack.some((t) => t.toLowerCase().includes(q))
+      );
     });
-  }, [category, query]);
+  }, [query]);
 
   const goTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
@@ -457,7 +438,15 @@ export default function Home() {
     e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
@@ -465,11 +454,32 @@ export default function Home() {
       return;
     }
 
-    setFeedback(
-      `Merci ${form.name} ! Ton message est prêt à être traité (branche /api/contact pour l'envoi réel).`
-    );
+    setIsSubmitting(true);
+    setFeedback(null);
 
-    setForm({ name: "", email: "", message: "" });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result: { error?: string } = await response.json();
+
+      if (!response.ok) {
+        setFeedback(
+          result.error ?? "Le message n'a pas pu être envoyé. Réessaie plus tard."
+        );
+        return;
+      }
+
+      setFeedback(`Merci ${form.name} ! Ton message a bien été envoyé.`);
+      setForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error("Échec de l'envoi du formulaire de contact :", error);
+      setFeedback("Impossible d'envoyer le message. Réessaie plus tard.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -485,14 +495,12 @@ export default function Home() {
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5">
           <div className="flex items-center gap-2.5 text-xs font-semibold">
-            <Link
-              href="/profil"
-              aria-label="Voir le profil de Auldy Bantsimba"
-              title="Ouvrir mon profil"
-              className="pf-btn pf-d flex h-8 w-8 items-center justify-center rounded-md text-xs font-extrabold"
+            <span
+              aria-hidden="true"
+              className="pf-btn pf-d flex h-8 w-8 select-none items-center justify-center rounded-md text-xs font-extrabold"
             >
               AB
-            </Link>
+            </span>
             <button
               type="button"
               onClick={() => goTo("hero")}
@@ -525,6 +533,13 @@ export default function Home() {
                 {n.label}
               </button>
             ))}
+
+            <Link
+              href="/profil"
+              className="pf-ghost ml-1 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+            >
+              Profil & CV ↗
+            </Link>
           </nav>
 
           <button
@@ -542,7 +557,7 @@ export default function Home() {
         </div>
 
         <nav
-          aria-label="Navigation principale"
+          aria-label="Navigation principale mobile"
           className="flex items-center justify-between gap-1 border-t px-3 py-1 md:hidden"
           style={{ borderColor: "var(--line)" }}
         >
@@ -561,6 +576,14 @@ export default function Home() {
               {n.label}
             </button>
           ))}
+
+          <Link
+            href="/profil"
+            className="pf-vt rounded-full px-2 py-1.5 text-[10px] font-semibold"
+            style={{ background: "var(--panel)" }}
+          >
+            Profil & CV ↗
+          </Link>
         </nav>
 
         <div
@@ -574,7 +597,6 @@ export default function Home() {
       </header>
 
       <main className="w-full">
-
         {/* HERO */}
         <section
           id="hero"
@@ -651,20 +673,6 @@ export default function Home() {
                 aria-label="Filtrer les projets"
                 className="pf-in text-xs"
               />
-
-              <div className="flex flex-wrap gap-2">
-                {CATEGORIES.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    data-on={category === c}
-                    onClick={() => setCategory(c)}
-                    className="pf-pill cursor-pointer rounded-full px-3 py-1.5 text-[10px] font-semibold"
-                  >
-                    {c}
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -672,18 +680,15 @@ export default function Home() {
             {filtered.length === 0 ? (
               <div className="py-12 text-center">
                 <p className="font-semibold text-xs">
-                  Aucun projet ne correspond à ce filtre.
+                  Aucun projet ne correspond à cette recherche.
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setCategory("Tous");
-                    setQuery("");
-                  }}
+                  onClick={() => setQuery("")}
                   className="pf-ghost mt-4 cursor-pointer rounded-full px-4 py-2 text-[10px] font-semibold"
                 >
-                  Réinitialiser les filtres
+                  Réinitialiser la recherche
                 </button>
               </div>
             ) : (
@@ -786,6 +791,31 @@ export default function Home() {
                 Vous avez un projet web ou mobile, un outil de gestion
                 à développer ou un besoin technique ? Parlons-en.
               </p>
+
+              <div
+                className="pf-line mt-6 rounded-2xl border p-4"
+                style={{ background: "var(--panel)" }}
+              >
+                <p className="pf-mute text-[10px] font-semibold uppercase tracking-wider">
+                  Contact direct
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="pf-vt text-xs font-semibold hover:underline"
+                  >
+                    {EMAIL}
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="pf-ghost cursor-pointer rounded-full px-3 py-1 text-[10px] font-semibold"
+                  >
+                    {copied ? "Copié ✓" : "Copier"}
+                  </button>
+                </div>
+              </div>
             </div>
 
             <form
@@ -801,6 +831,7 @@ export default function Home() {
                   }
                   placeholder="Votre nom"
                   aria-label="Votre nom"
+                  required
                   className="pf-in text-xs"
                 />
 
@@ -812,6 +843,7 @@ export default function Home() {
                   }
                   placeholder="Votre adresse email"
                   aria-label="Votre email"
+                  required
                   className="pf-in text-xs"
                 />
               </div>
@@ -824,15 +856,17 @@ export default function Home() {
                 }
                 placeholder="Décrivez votre projet ou votre besoin..."
                 aria-label="Votre message"
+                required
                 className="pf-in resize-none text-xs"
               />
 
               <div className="flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="pf-btn cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold"
                 >
-                  Envoyer le message ↗
+                  {isSubmitting ? "Envoi en cours..." : "Envoyer le message ↗"}
                 </button>
 
                 {feedback && (

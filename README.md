@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Contact form email
+
+The contact form sends messages to `ermeilauldyb@gmail.com` through Resend. Configure these environment variables locally in `.env.local` and in the deployment platform:
+
+```env
+RESEND_API_KEY=re_...
+RESEND_FROM_EMAIL="Portfolio <contact@your-verified-domain.com>"
+```
+
+Create a Resend API key and verify the sending domain before using the live form. Keep the API key private and do not expose it in browser-side variables.
