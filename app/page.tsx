@@ -110,6 +110,7 @@ export default function Home() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [active, setActive] = useState("accueil");
   const [progress, setProgress] = useState(0);
+  const [year, setYear] = useState<number | null>(null);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<(typeof PROJECTS)[number] | null>(null);
   const [copied, setCopied] = useState(false);
@@ -117,6 +118,7 @@ export default function Home() {
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
+    setYear(new Date().getFullYear());
     try {
       if (localStorage.getItem("auldy-theme") === "light") setTheme("light");
     } catch {}
@@ -264,7 +266,7 @@ export default function Home() {
       </main>
 
       <footer className="w muted" style={{ paddingTop: 50, textAlign: "center" }}>
-        © {new Date().getFullYear()} Auldy Bantsimba. Tous droits réservés.
+        © {year} Auldy Bantsimba. Tous droits réservés.
       </footer>
 
       {progress > 15 && <a className="btn up" href="#accueil" aria-label="Retour en haut"><Icon d="M12 19V5M5 12l7-7 7 7" /></a>}
