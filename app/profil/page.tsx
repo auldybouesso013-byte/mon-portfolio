@@ -6,7 +6,12 @@ import Icon from "../components/Icon";
 import Portrait from "../components/Portrait";
 import DocumentGallery, { type ProfileDocument } from "./DocumentGallery";
 
-export const metadata: Metadata = { title: "Profil & CV | Auldy Bantsimba" };
+export const metadata: Metadata = {
+  title: "Profil & CV | Auldy Bouesso (Auldy Bantsimba)",
+  description:
+    "Parcours d'Auldy Bouesso (Auldy Bantsimba) : compétences, formation en génie logiciel, diplômes et certifications.",
+  alternates: { canonical: "/profil" },
+};
 
 const NAV: DockItem[] = [
   { id: "profil", label: "Profil", icon: "M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-8 16-8 16 0" },
@@ -68,7 +73,7 @@ export default function ProfilePage() {
               <h1><span><span>Auldy</span></span> <span><span>Bantsimba</span></span></h1>
               <p className="role">Full Stack Developer &amp; Community Manager</p>
               <p className="lead">
-                Je conçois des solutions web et mobiles et je travaille aussi dans le
+                Auldy Bantsimba, alias Auldy Bouesso. Je conçois des solutions web et mobiles et je travaille aussi dans le
                 community management. Mon parcours associe développement logiciel,
                 bases de données et communication digitale.
               </p>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Contact from "./components/Contact";
 import Dock, { type DockItem } from "./components/Dock";
 import Footer from "./components/Footer";
@@ -5,6 +6,8 @@ import Header from "./components/Header";
 import Icon from "./components/Icon";
 import Portrait from "./components/Portrait";
 import Projects from "./components/Projects";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const SKILLS = [
   { title: "Développement", icon: "M8 7l-5 5 5 5M16 7l5 5-5 5", items: ["Next.js", "React Native", "TypeScript", "PHP", "HTML / CSS"] },
@@ -30,7 +33,7 @@ export default function Home() {
               <p className="status"><span className="dot" /> Disponible</p>
               <h1><span><span>Auldy</span></span> <span><span>Bantsimba</span></span></h1>
               <p className="role">Web, mobile &amp; design</p>
-              <p className="lead">Applications, interfaces et contenus digitaux.</p>
+              <p className="lead">Auldy Bantsimba, alias Auldy Bouesso : applications, interfaces et contenus digitaux.</p>
               <div className="row">
                 <a className="btn primary" href="#projets">Mes projets</a>
                 <a className="btn ghost" href="#contact">Me contacter</a>
