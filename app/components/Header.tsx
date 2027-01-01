@@ -6,7 +6,7 @@ export default function Header({ href, label }: { href: string; label: string })
     <>
       <div className="progress" aria-hidden="true" />
       <header className="header wrap">
-        <Link className="brand" href="/">Auldy Bantsimba</Link>
+        <Link className="brand" href="/">Auldy Bouesso</Link>
         <div className="row">
           <Link className="btn ghost" href={href}>{label}</Link>
           <ThemeToggle />

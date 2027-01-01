@@ -6,7 +6,7 @@ export default function Portrait() {
   return (
     <ViewTransition name="portrait" share="morph" default="none">
       <div className="portrait">
-        <Image src="/photo-profil.jpeg" alt="Portrait d'Auldy Bouesso Bantsimba" fill preload sizes="270px" />
+        <Image src="/photo-profil.jpeg" alt="Portrait d'Auldy Bouesso" fill preload sizes="270px" />
       </div>
     </ViewTransition>
   );

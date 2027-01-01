@@ -9,9 +9,9 @@ const syne = Syne({ variable: "--font-syne", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   verification: { google: "m9gSdf3tv92fWVeNtgNw0OqpIGkmss54vla346_OUAo" },
-  title: "Auldy Bouesso (Auldy Bantsimba) | Développeur web et mobile",
+  title: "Auldy Bouesso | Développeur web et mobile",
   description:
-    "Portfolio d'Auldy Bouesso, aussi connu sous le nom d'Auldy Bantsimba : développement web et mobile et community management à Brazzaville.",
+    "Portfolio d'Auldy Bouesso : développement web et mobile et community management à Brazzaville.",
   openGraph: {
     type: "website",
     locale: "fr_FR",

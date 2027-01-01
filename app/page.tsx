@@ -31,9 +31,9 @@ export default function Home() {
           <div className="wrap hero-grid">
             <div className="hero-text">
               <p className="status"><span className="dot" /> Disponible</p>
-              <h1><span><span>Auldy</span></span> <span><span>Bantsimba</span></span></h1>
+              <h1><span><span>Auldy</span></span> <span><span>Bouesso</span></span></h1>
               <p className="role">Web, mobile &amp; design</p>
-              <p className="lead">Auldy Bantsimba, alias Auldy Bouesso : applications, interfaces et contenus digitaux.</p>
+              <p className="lead">Applications, interfaces et contenus digitaux.</p>
               <div className="row">
                 <a className="btn primary" href="#projets">Mes projets</a>
                 <a className="btn ghost" href="#contact">Me contacter</a>
